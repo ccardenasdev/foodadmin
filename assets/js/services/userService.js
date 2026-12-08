@@ -1,15 +1,15 @@
 const obtenerUsuarios = async () => {
-    const response = await axios.get(${API_URL}/users, { headers: obtenerHeaders() })
+    const response = await axios.get(`${API_URL}/users`, { headers: obtenerHeaders() })
     return response.data
 }
 
 const obtenerUsuarioPorId = async (id) => {
-    const response = await axios.get(${API_URL}/users/${id}, { headers: obtenerHeaders() })
+    const response = await axios.get(`${API_URL}/users/${id}`, { headers: obtenerHeaders() })
     return response.data
 }
 
 const crearUsuarioService = async (usuario) => {
-    const response = await fetch(${API_URL}/users, {
+    const response = await fetch(`${API_URL}/users`, {
         method: "POST",
         headers: obtenerHeaders(),
         body: JSON.stringify(usuario)
@@ -18,7 +18,7 @@ const crearUsuarioService = async (usuario) => {
 }
 
 const editarUsuarioService = async (id, usuario) => {
-    const response = await fetch(${API_URL}/users/${id}, {
+    const response = await fetch(`${API_URL}/users/${id}`, {
         method: "PUT",
         headers: obtenerHeaders(),
         body: JSON.stringify(usuario)
@@ -27,7 +27,7 @@ const editarUsuarioService = async (id, usuario) => {
 }
 
 const eliminarUsuarioService = async (id) => {
-    const response = await fetch(${API_URL}/users/${id}, {
+    const response = await fetch(`${API_URL}/users/${id}`, {
         method: "DELETE",
         headers: obtenerHeaders()
     })

@@ -7,12 +7,12 @@ const cargarRoles = async () => {
 
         let opciones = ""
         dataRoles.forEach((rol) => {
-            opciones += <option value="${rol}">${rol}</option>
+            opciones += `<option value="${rol}">${rol}</option>`
         })
 
-        document.getElementById("rolUsuario").innerHTML = <option value="">-- Selecciona un rol --</option> + opciones
+        document.getElementById("rolUsuario").innerHTML = `<option value="">-- Selecciona un rol --</option>` + opciones
 
-        document.getElementById("filtroRol").innerHTML = <option value="">Todos los roles</option> + opciones
+        document.getElementById("filtroRol").innerHTML = `<option value="">Todos los roles</option>` + opciones
     } catch (error) {
         manejarError(error)
     }
@@ -24,3 +24,4 @@ const colorRol = (rol) => {
     }
     return "text-bg-secondary"
 }
+
