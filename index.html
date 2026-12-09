@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodAdmin</title>
+    <link rel="icon" href="assets/images/logo.svg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="assets/css/styles.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cargando" class="cargando d-none">
+        <div class="spinner-border text-warning"></div>
+    </div>
+
+    <div id="contenedorToasts" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <div id="vistaLogin" class="pagina-login d-flex align-items-center justify-content-center p-3 d-none">
+        <div class="card caja-login shadow-lg w-100">
+            <div class="row g-0">
+
+                <div class="col-lg-6 lado-imagen d-flex flex-column justify-content-center text-center">
+                    <img src="assets/images/domicilio.svg" alt="Domicilios de comida" class="img-fluid mb-4 mx-auto" style="max-width: 280px;">
+                    <h2>Administra tu plataforma de domicilios</h2>
+                    <p class="text-muted mb-0">Productos, categorías, países y usuarios en un solo lugar.</p>
+                </div>
+
+                <div class="col-lg-6 p-4 p-md-5 bg-white">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <img src="assets/images/logo.svg" alt="FoodAdmin" width="44">
+                        <h1 class="h3 mb-0">Food<b class="texto-naranja">Admin</b></h1>
+                    </div>
+
+                    <h2 class="h5">Iniciar sesión</h2>
+                    <p class="text-muted small">Ingresa con tu cuenta de administrador</p>
+
+                    <form id="formLogin" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" placeholder="admin@fooddelivery.com" autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="••••••••" autocomplete="current-password">
+                                <button type="button" class="btn btn-outline-secondary" onclick="verPassword()">
+                                    <i id="iconoPassword" class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btnIngresar" class="btn btn-naranja w-100 py-2">
+                            <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="vistaPanel" class="d-none">
+
+        <div id="fondoMenu" class="fondo-menu d-none" onclick="abrirCerrarMenu()"></div>
+
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="contenido">
+            <header id="navbar" class="navbar-panel"></header>
+
+            <main class="p-3 p-md-4">
+
+                <section id="seccion-dashboard" class="seccion d-none">
+                    <div class="bienvenida mb-4">
+                        <h2 class="h3 fw-bold" id="saludo">Cargando perfil...</h2>
+                        <p class="mb-1 text-white-50">Este es el resumen de tu plataforma de domicilios</p>
+                        <div class="d-flex flex-wrap gap-3 small">
+                            <span><i class="bi bi-envelope"></i> <span id="perfilEmail">-</span></span>
+                            <span><i class="bi bi-shield-check"></i> <span id="perfilRol" class="text-capitalize">-</span></span>
+                            <span><i class="bi bi-telephone"></i> <span id="perfilTelefono">-</span></span>
+                        </div>
+                        <img src="assets/images/domicilio.svg" alt="Domicilios">
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-xl-3">
+                            <div class="tarjeta tarjeta-indicador h-100">
+                                <div class="icono-indicador" style="background:#fff1e6; color:#f97316;"><i class="bi bi-egg-fried"></i></div>
+                                <div>
+                                    <div class="numero-indicador" id="totalProductos">0</div>
+                                    <small class="text-muted">Productos</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="tarjeta tarjeta-indicador h-100">
+                                <div class="icono-indicador" style="background:#f3e8ff; color:#8b5cf6;"><i class="bi bi-tags"></i></div>
+                                <div>
+                                    <div class="numero-indicador" id="totalCategorias">0</div>
+                                    <small class="text-muted">Categorías</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="tarjeta tarjeta-indicador h-100">
+                                <div class="icono-indicador" style="background:#e0f2fe; color:#0ea5e9;"><i class="bi bi-globe-americas"></i></div>
+                                <div>
+                                    <div class="numero-indicador" id="totalPaises">0</div>
+                                    <small class="text-muted">Países</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="tarjeta tarjeta-indicador h-100">
+                                <div class="icono-indicador" style="background:#dcfce7; color:#22c55e;"><i class="bi bi-people"></i></div>
+                                <div>
+                                    <div class="numero-indicador" id="totalUsuarios">0</div>
+                                    <small class="text-muted">Usuarios</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-lg-5">
+                            <div class="tarjeta p-4 h-100">
+                                <h3 class="h6 fw-semibold mb-3">Accesos rápidos</h3>
+                                <div class="row g-2">
+                                    <div class="col-6"><button type="button" class="acceso-rapido" onclick="mostrarSeccion('productos')"><i class="bi bi-egg-fried"></i> Productos</button></div>
+                                    <div class="col-6"><button type="button" class="acceso-rapido" onclick="mostrarSeccion('categorias')"><i class="bi bi-tags"></i> Categorías</button></div>
+                                    <div class="col-6"><button type="button" class="acceso-rapido" onclick="mostrarSeccion('paises')"><i class="bi bi-globe-americas"></i> Países</button></div>
+                                    <div class="col-6"><button type="button" class="acceso-rapido" onclick="mostrarSeccion('usuarios')"><i class="bi bi-people"></i> Usuarios</button></div>
+                                </div>
+                                <hr>
+                                <h3 class="h6 fw-semibold mb-3">Disponibilidad de platos</h3>
+                                <div class="d-flex gap-3">
+                                    <div class="flex-fill text-center p-3 rounded-3 bg-success-subtle">
+                                        <div class="numero-indicador text-success" id="totalDisponibles">0</div>
+                                        <small>Disponibles</small>
+                                    </div>
+                                    <div class="flex-fill text-center p-3 rounded-3 bg-danger-subtle">
+                                        <div class="numero-indicador text-danger" id="totalAgotados">0</div>
+                                        <small>Agotados</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-7">
+                            <div class="tarjeta p-4 h-100">
+                                <h3 class="h6 fw-semibold mb-3">Platos por país</h3>
+                                <div id="productosPorPais"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="seccion-productos" class="seccion d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4 gap-2 encabezado-modulo">
+                        <div>
+                            <h2 class="h4 mb-0">Productos <span class="badge rounded-pill text-bg-light" id="contadorProductos">0</span></h2>
+                            <small class="text-muted">Platos de la plataforma: consulta, crea, edita y elimina</small>
+                        </div>
+                        <button type="button" class="btn btn-naranja" onclick="abrirCrearProducto()">
+                            <i class="bi bi-plus-lg"></i> Nuevo producto
+                        </button>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="p-3 border-bottom">
+                            <div class="row g-2">
+                                <div class="col-12 col-lg-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarProducto" placeholder="Buscar plato por nombre (Enter)" >
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <select class="form-select" id="filtroPais" onchange="listarProductos()"></select>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <select class="form-select" id="filtroCategoria" onchange="listarProductos()"></select>
+                                </div>
+                                <div class="col-12 col-lg-2 d-flex gap-2">
+                                    <button type="button" class="btn btn-dark flex-fill" title="Buscar" onclick="listarProductos()"><i class="bi bi-search"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary flex-fill" title="Limpiar filtros" onclick="limpiarFiltros()"><i class="bi bi-x-lg"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Imagen</th>
+                                        <th>Nombre</th>
+                                        <th>País</th>
+                                        <th>Categoría</th>
+                                        <th>Precio</th>
+                                        <th>Estado</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaProductos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="seccion-categorias" class="seccion d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4 gap-2 encabezado-modulo">
+                        <div>
+                            <h2 class="h4 mb-0">Categorías <span class="badge rounded-pill text-bg-light" id="contadorCategorias">0</span></h2>
+                            <small class="text-muted">Tipos de platos (entradas, sopas, postres...)</small>
+                        </div>
+                        <button type="button" class="btn btn-naranja" onclick="abrirCrearCategoria()">
+                            <i class="bi bi-plus-lg"></i> Nueva categoría
+                        </button>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="p-3 border-bottom">
+                            <div class="row">
+                                <div class="col-12 col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarCategoria" placeholder="Buscar categoría" onkeyup="buscarCategoria()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Imagen</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaCategorias"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="seccion-paises" class="seccion d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4 gap-2 encabezado-modulo">
+                        <div>
+                            <h2 class="h4 mb-0">Países <span class="badge rounded-pill text-bg-light" id="contadorPaises">0</span></h2>
+                            <small class="text-muted">Países de origen de los platos</small>
+                        </div>
+                        <button type="button" class="btn btn-naranja" onclick="abrirCrearPais()">
+                            <i class="bi bi-plus-lg"></i> Nuevo país
+                        </button>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="p-3 border-bottom">
+                            <div class="row">
+                                <div class="col-12 col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarPais" placeholder="Buscar por nombre o código" onkeyup="buscarPais()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Bandera</th>
+                                        <th>Nombre</th>
+                                        <th>Código</th>
+                                        <th>Imagen</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaPaises"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="seccion-usuarios" class="seccion d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4 gap-2 encabezado-modulo">
+                        <div>
+                            <h2 class="h4 mb-0">Usuarios <span class="badge rounded-pill text-bg-light" id="contadorUsuarios">0</span></h2>
+                            <small class="text-muted">Clientes y administradores de la plataforma</small>
+                        </div>
+                        <button type="button" class="btn btn-naranja" onclick="abrirCrearUsuario()">
+                            <i class="bi bi-plus-lg"></i> Nuevo usuario
+                        </button>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="p-3 border-bottom">
+                            <div class="row g-2">
+                                <div class="col-12 col-md-8">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                        <input type="text" class="form-control" id="buscarUsuario" placeholder="Buscar por nombre o correo" onkeyup="filtrarUsuarios()">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <select class="form-select" id="filtroRol" onchange="filtrarUsuarios()"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Teléfono</th>
+                                        <th>Rol</th>
+                                        <th>Registro</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaUsuarios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProducto" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModalProducto">Nuevo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="idProducto">
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="nombreProducto" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombreProducto" placeholder="Ej. Bandeja paisa" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="precioProducto" class="form-label">Precio *</label>
+                            <input type="number" class="form-control" id="precioProducto" placeholder="Ej. 32000" min="0">
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="paisProducto" class="form-label">País *</label>
+                            <select class="form-select" id="paisProducto"></select>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="categoriaProducto" class="form-label">Categoría *</label>
+                            <select class="form-select" id="categoriaProducto"></select>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="descripcionProducto" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcionProducto" rows="2" placeholder="Ingredientes o detalles del plato"></textarea>
+                        </div>
+                        <div class="col-12 col-md-8 mb-3">
+                            <label for="imagenProducto" class="form-label">URL de la imagen</label>
+                            <input type="text" class="form-control" id="imagenProducto" placeholder="https://..." >
+                        </div>
+                        <div class="col-12 col-md-4 mb-3 d-flex align-items-end">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="disponibleProducto" checked>
+                                <label class="form-check-label" for="disponibleProducto">Disponible</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-naranja" onclick="guardarProducto()"><i class="bi bi-check-lg"></i> Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCategoria" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModalCategoria">Nuevo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="idCategoria">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label for="nombreCategoria" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombreCategoria" placeholder="Ej. Postres" >
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="descripcionCategoria" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcionCategoria" rows="2" placeholder="Ej. Algo dulce"></textarea>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label for="imagenCategoria" class="form-label">URL de la imagen</label>
+                            <input type="text" class="form-control" id="imagenCategoria" placeholder="https://..." >
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-naranja" onclick="guardarCategoria()"><i class="bi bi-check-lg"></i> Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPais" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModalPais">Nuevo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="idPais">
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="nombrePais" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombrePais" placeholder="Ej. Colombia" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="codigoPais" class="form-label">Código *</label>
+                            <input type="text" class="form-control" id="codigoPais" placeholder="Ej. CO" maxlength="3" style="text-transform: uppercase;">
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="banderaPais" class="form-label">Bandera (emoji o URL)</label>
+                            <input type="text" class="form-control" id="banderaPais" placeholder="Ej. 🇨🇴" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="imagenPais" class="form-label">URL de la imagen</label>
+                            <input type="text" class="form-control" id="imagenPais" placeholder="https://..." >
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-naranja" onclick="guardarPais()"><i class="bi bi-check-lg"></i> Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalUsuario" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModalUsuario">Nuevo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="idUsuario">
+                    <div class="row">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="nombreUsuario" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombreUsuario" placeholder="Ej. Ana Gómez" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="correoUsuario" class="form-label">Correo *</label>
+                            <input type="email" class="form-control" id="correoUsuario" placeholder="Ej. ana@correo.com" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="passwordUsuario" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="passwordUsuario" autocomplete="new-password">
+                            <small class="text-muted" id="ayudaPassword">Mínimo 6 caracteres</small>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="telefonoUsuario" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefonoUsuario" placeholder="Ej. 3001234567" >
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="rolUsuario" class="form-label">Rol *</label>
+                            <select class="form-select" id="rolUsuario"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-naranja" onclick="guardarUsuario()"><i class="bi bi-check-lg"></i> Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDetalle" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloDetalle">Detalle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center" id="cuerpoDetalle"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-naranja" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalConfirmar" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-exclamation-triangle text-warning display-5"></i>
+                    <p class="mt-3 mb-0" id="textoConfirmar"></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmar">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/config/api.js"></script>
+
+    <script src="assets/js/components/notifications.js"></script>
+    <script src="assets/js/components/sidebar.js"></script>
+    <script src="assets/js/components/navbar.js"></script>
+
+    <script src="assets/js/app.js"></script>
+
+    <script src="assets/js/services/authService.js"></script>
+    <script src="assets/js/services/productService.js"></script>
+    <script src="assets/js/services/categoryService.js"></script>
+    <script src="assets/js/services/countryService.js"></script>
+    <script src="assets/js/services/userService.js"></script>
+    <script src="assets/js/services/roleService.js"></script>
+
+    <script src="assets/js/modules/auth.js"></script>
+    <script src="assets/js/modules/products.js"></script>
+    <script src="assets/js/modules/categories.js"></script>
+    <script src="assets/js/modules/countries.js"></script>
+    <script src="assets/js/modules/users.js"></script>
+    <script src="assets/js/modules/roles.js"></script>
+</body>
+</html>
