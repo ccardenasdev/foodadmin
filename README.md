@@ -13,9 +13,9 @@ y se esconden con JavaScript, así que nunca se recarga la página.
 | Aprendiz | Módulos |
 |---|---|
 | Carol Estefani Cárdenas Rodríguez | Autenticación, dashboard, configuración HTTP, categorías y productos |
-| Josué | Países, usuarios y roles |
+| Josué Córdoba | Países, usuarios y roles |
 
-Ficha: ____________ · Instructor: ____________
+Ficha: 3573463 · Instructor: Yeison
 
 ## URL de la API
 
@@ -40,6 +40,15 @@ Si la API está en otro puerto o desplegada, solo se cambia esa línea.
    La API queda en `http://localhost:3001` y la documentación en `http://localhost:3001/api/docs`.
 2. Abrir esta carpeta (`foodadmin`) en VS Code y abrir `index.html` con **Live Server**.
 3. Iniciar sesión con el administrador: `admin@fooddelivery.com` (la contraseña es la de `ADMIN_PASSWORD` en el `.env` de la API).
+
+> ⚠️ No ejecutar `npm run seed`: borra los datos de la base que comparte toda la ficha.
+
+**Si la API dice `querySrv ECONNREFUSED`** (pasa con Node 24 en Windows, que no resuelve el DNS de MongoDB Atlas):
+crear en la carpeta de la API un archivo `dns-fix.js` con
+`require("dns").setServers(["8.8.8.8", "1.1.1.1"])` y arrancarla así (PowerShell):
+```powershell
+$env:NODE_OPTIONS="--require ./dns-fix.js"; npm run dev
+```
 
 ## ¿Dónde se usa Fetch y dónde Axios?
 
